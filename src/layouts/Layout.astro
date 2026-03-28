@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'CloudFlow — Managed Cloud Infrastructure',
+  description = 'CloudFlow simplifies cloud infrastructure management with automated scaling, 99.99% uptime, and expert 24/7 support.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- kintsugi:meta-title {"type":"text","label":"Page Title","cms":"ai-only","constraints":{"maxLength":70},"agent":{"intent":"seo-title","priority":"critical","safeToRegenerate":true,"contentGuideline":"Include brand name CloudFlow, primary keyword, under 60 chars","tags":["seo","meta"]}} -->
+    <title>{title}</title>
+    <!-- /kintsugi:meta-title -->
+
+    <!-- kintsugi:meta-description {"type":"text","label":"Meta Description","cms":"ai-only","constraints":{"maxLength":160},"agent":{"intent":"seo-description","priority":"high","safeToRegenerate":true,"contentGuideline":"Benefit-focused, include a CTA, 120-155 chars","tags":["seo","meta"]}} -->
+    <meta name="description" content={description} />
+    <!-- /kintsugi:meta-description -->
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="bg-slate-900 text-white antialiased">
+    <slot />
+  </body>
+</html>

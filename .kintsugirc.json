@@ -1,0 +1,7 @@
+{
+  "manifest": "kintsugi.json",
+  "storage": {
+    "backend": "filesystem",
+    "path": ".kintsugi/"
+  }
+}

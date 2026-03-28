@@ -1,0 +1,1628 @@
+{
+  "version": "0.1.0",
+  "generator": "kintsugi-cli/0.1.0",
+  "generatedAt": "2026-03-28T23:07:29.565Z",
+  "project": {
+    "name": "cloudflow-landing",
+    "framework": "astro",
+    "language": "typescript",
+    "entrypoints": [
+      "src/layouts/Layout.astro",
+      "src/pages/index.astro"
+    ],
+    "renderMode": "static"
+  },
+  "agent": {
+    "description": "SaaS landing page for CloudFlow, a managed cloud services provider. Goal: convert visitors to free trial signups.",
+    "tone": "Professional, modern, trustworthy. Technical but accessible.",
+    "rules": [
+      "Keep headlines under 80 characters",
+      "All text must work in both Turkish and English contexts",
+      "Maintain consistent brand voice across sections",
+      "Feature descriptions should be benefit-oriented, not feature-oriented",
+      "CTA text should create urgency without being pushy"
+    ],
+    "capabilities": {
+      "canAddAnnotations": false,
+      "canDeleteAnnotations": false,
+      "canModifyStructure": false,
+      "canModifyContent": true
+    },
+    "procedures": {
+      "seasonal-refresh": {
+        "description": "Update all above-fold content for a new campaign",
+        "steps": [
+          { "action": "read", "filter": { "tags": ["above-fold"] }, "description": "Read all above-fold content" },
+          { "action": "write-batch", "filter": { "tags": ["above-fold"], "cms": "editable" }, "description": "Rewrite editable above-fold content" },
+          { "action": "write", "target": "meta-description", "description": "Update SEO meta description" },
+          { "action": "publish", "description": "Publish all changes" }
+        ]
+      },
+      "update-testimonials": {
+        "description": "Refresh all four customer testimonials",
+        "steps": [
+          { "action": "read", "filter": { "tags": ["testimonials"] }, "description": "Read existing testimonials" },
+          { "action": "write-batch", "filter": { "tags": ["testimonials"], "cms": "editable" }, "description": "Write new testimonial content" },
+          { "action": "publish", "description": "Publish testimonial updates" }
+        ]
+      },
+      "refresh-features": {
+        "description": "Update feature titles and descriptions for a new product release",
+        "steps": [
+          { "action": "read", "filter": { "tags": ["features"] }, "description": "Read current feature content" },
+          { "action": "write-batch", "filter": { "tags": ["features"], "cms": "editable" }, "description": "Update all feature content" },
+          { "action": "publish", "description": "Publish feature updates" }
+        ]
+      },
+      "seo-update": {
+        "description": "Refresh SEO-critical content (title, description, hero headline)",
+        "steps": [
+          { "action": "read", "filter": { "tags": ["seo"] }, "description": "Read all SEO-tagged content" },
+          { "action": "write", "target": "meta-title", "description": "Update page title tag" },
+          { "action": "write", "target": "meta-description", "description": "Update meta description" },
+          { "action": "write", "target": "hero-title", "description": "Update hero headline" },
+          { "action": "publish", "description": "Publish SEO changes" }
+        ]
+      }
+    }
+  },
+  "annotations": {
+    "meta-title": {
+      "type": "text",
+      "label": "Page Title",
+      "cms": "ai-only",
+      "constraints": {
+        "maxLength": 70
+      },
+      "agent": {
+        "intent": "seo-title",
+        "priority": "critical",
+        "safeToRegenerate": true,
+        "contentGuideline": "Include brand name CloudFlow, primary keyword, under 60 chars",
+        "tags": [
+          "seo",
+          "meta"
+        ]
+      },
+      "default": "<title>{title}</title>",
+      "source": {
+        "file": "src/layouts/Layout.astro",
+        "startLine": 24,
+        "endLine": 26
+      },
+      "group": null
+    },
+    "meta-description": {
+      "type": "text",
+      "label": "Meta Description",
+      "cms": "ai-only",
+      "constraints": {
+        "maxLength": 160
+      },
+      "agent": {
+        "intent": "seo-description",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Benefit-focused, include a CTA, 120-155 chars",
+        "tags": [
+          "seo",
+          "meta"
+        ]
+      },
+      "default": "<meta name=\"description\" content={description} />",
+      "source": {
+        "file": "src/layouts/Layout.astro",
+        "startLine": 28,
+        "endLine": 30
+      },
+      "group": null
+    },
+    "nav-logo": {
+      "type": "text",
+      "label": "Brand Logo Text",
+      "cms": "human-only",
+      "agent": {
+        "intent": "brand-identity",
+        "priority": "critical",
+        "safeToRegenerate": false,
+        "tags": [
+          "brand",
+          "navigation"
+        ]
+      },
+      "default": "<a href=\"/\" class=\"flex items-center gap-2.5 font-bold text-xl tracking-tight\">\n        <span class=\"flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-sm font-black text-white shadow-lg shadow-blue-500/25\">C</span>\n        <span class=\"bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent\">CloudFlow</span>\n      </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 16,
+        "endLine": 21
+      },
+      "group": null
+    },
+    "nav-links": {
+      "type": "text",
+      "label": "Navigation Links",
+      "cms": "locked",
+      "agent": {
+        "intent": "site-navigation",
+        "priority": "medium",
+        "safeToRegenerate": false,
+        "tags": [
+          "navigation",
+          "structure"
+        ]
+      },
+      "default": "<ul class=\"hidden items-center gap-8 md:flex\">\n        <li><a href=\"#features\" class=\"text-sm text-slate-400 transition-colors hover:text-white\">Features</a></li>\n        <li><a href=\"#about\" class=\"text-sm text-slate-400 transition-colors hover:text-white\">About</a></li>\n        <li><a href=\"#testimonials\" class=\"text-sm text-slate-400 transition-colors hover:text-white\">Testimonials</a></li>\n        <li><a href=\"#contact\" class=\"text-sm text-slate-400 transition-colors hover:text-white\">Contact</a></li>\n      </ul>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 23,
+        "endLine": 30
+      },
+      "group": null
+    },
+    "nav-cta": {
+      "type": "text",
+      "label": "Nav CTA Button",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 20
+      },
+      "agent": {
+        "intent": "navigation-cta",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Short action phrase, 2-4 words",
+        "tags": [
+          "navigation",
+          "cta"
+        ]
+      },
+      "default": "<a href=\"#contact\" class=\"hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:opacity-90 hover:shadow-blue-500/40 md:block\">\n        Start Free Trial\n      </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 32,
+        "endLine": 36
+      },
+      "group": null
+    },
+    "hero-bg": {
+      "type": "style",
+      "label": "Hero Background Gradient",
+      "cms": "human-only",
+      "constraints": {
+        "cssProperties": [
+          "background",
+          "background-image"
+        ],
+        "tailwindClasses": [
+          "from-*",
+          "via-*",
+          "to-*"
+        ]
+      },
+      "agent": {
+        "intent": "visual-identity",
+        "priority": "low",
+        "safeToRegenerate": false,
+        "tags": [
+          "design",
+          "above-fold"
+        ]
+      },
+      "default": "<div class=\"pointer-events-none absolute inset-0\">\n      <div class=\"absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800\"></div>\n      <div class=\"absolute left-1/4 top-1/4 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-3xl\"></div>\n      <div class=\"absolute right-1/4 bottom-1/4 h-96 w-96 translate-x-1/2 translate-y-1/2 rounded-full bg-purple-600/10 blur-3xl\"></div>\n      <div class=\"absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/5 blur-3xl\"></div>\n    </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 47,
+        "endLine": 54
+      },
+      "group": null
+    },
+    "hero-badge": {
+      "type": "text",
+      "label": "Hero Badge Label",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "social-proof-teaser",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Trust signal or announcement, short and punchy",
+        "tags": [
+          "above-fold",
+          "social-proof"
+        ]
+      },
+      "default": "<div class=\"mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-300\">\n        <span class=\"h-1.5 w-1.5 rounded-full bg-blue-400\"></span>\n        Trusted by 2,400+ engineering teams worldwide\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 58,
+        "endLine": 63
+      },
+      "group": null
+    },
+    "hero-title": {
+      "type": "text",
+      "label": "Hero Headline",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "primary-headline",
+        "priority": "critical",
+        "safeToRegenerate": false,
+        "contentGuideline": "Action-oriented headline that addresses infrastructure pain points. Lead with the outcome, not the process. No jargon.",
+        "affects": [
+          "meta-title",
+          "meta-description"
+        ],
+        "tags": [
+          "seo",
+          "above-fold",
+          "conversion"
+        ]
+      },
+      "default": "<h1 class=\"mx-auto mb-6 max-w-4xl text-5xl font-extrabold leading-tight tracking-tight text-white lg:text-7xl\">\n        Your Cloud Infrastructure,\n        <span class=\"bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent\"> Simplified.</span>\n      </h1>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 65,
+        "endLine": 70
+      },
+      "group": null
+    },
+    "hero-subtitle": {
+      "type": "text",
+      "label": "Hero Value Proposition",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 200
+      },
+      "agent": {
+        "intent": "value-proposition",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "3 benefits in 1-2 sentences. Focus on what the customer gains, not what the product does. End on a confidence note.",
+        "affects": [
+          "meta-description"
+        ],
+        "tags": [
+          "above-fold",
+          "conversion",
+          "value-prop"
+        ]
+      },
+      "default": "<p class=\"mx-auto mb-10 max-w-2xl text-xl leading-relaxed text-slate-300\">\n        Stop wrestling with servers. CloudFlow manages your entire cloud stack — automated scaling, global failover, and real human experts on call 24/7 — so you can ship faster.\n      </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 72,
+        "endLine": 76
+      },
+      "group": null
+    },
+    "hero-cta-primary": {
+      "type": "text",
+      "label": "Hero Primary CTA",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 30
+      },
+      "agent": {
+        "intent": "primary-call-to-action",
+        "priority": "critical",
+        "safeToRegenerate": true,
+        "contentGuideline": "Urgency without pressure. Action verb + benefit. No 'click here'.",
+        "tags": [
+          "above-fold",
+          "cta",
+          "conversion"
+        ]
+      },
+      "default": "<a href=\"#contact\" class=\"inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-blue-500/30 transition-all hover:opacity-90 hover:shadow-blue-500/50 hover:-translate-y-0.5\">\n          Start Free Trial\n          <svg class=\"h-4 w-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 7l5 5m0 0l-5 5m5-5H6\"/></svg>\n        </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 80,
+        "endLine": 85
+      },
+      "group": null
+    },
+    "hero-cta-secondary": {
+      "type": "text",
+      "label": "Hero Secondary CTA",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 30
+      },
+      "agent": {
+        "intent": "secondary-call-to-action",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Lower commitment offer. 'See how it works' style.",
+        "tags": [
+          "above-fold",
+          "cta"
+        ]
+      },
+      "default": "<a href=\"#features\" class=\"inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/50 px-8 py-4 text-base font-semibold text-slate-300 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800 hover:text-white\">\n          <svg class=\"h-4 w-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 12a9 9 0 11-18 0 9 9 0 0118 0z\"/></svg>\n          See How It Works\n        </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 87,
+        "endLine": 92
+      },
+      "group": null
+    },
+    "hero-social-proof": {
+      "type": "data",
+      "label": "Hero Social Proof Stats",
+      "cms": "editable",
+      "constraints": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "maxItems": 4
+      },
+      "agent": {
+        "intent": "social-proof",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Real-looking stats. Use round numbers or percentages. Keep labels short.",
+        "tags": [
+          "above-fold",
+          "social-proof",
+          "trust"
+        ]
+      },
+      "default": "<div class=\"mx-auto mt-16 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800 sm:grid-cols-4\">\n        {[\n          { value: '99.99%', label: 'Uptime SLA' },\n          { value: '2,400+', label: 'Teams Served' },\n          { value: '<50ms', label: 'Avg. Response' },\n          { value: '24/7', label: 'Expert Support' },\n        ].map((stat) => (\n          <div class=\"flex flex-col items-center bg-slate-900 px-6 py-5 text-center\">\n            <span class=\"text-2xl font-bold text-white\">{stat.value}</span>\n            <span class=\"mt-1 text-xs text-slate-500\">{stat.label}</span>\n          </div>\n        ))}\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 97,
+        "endLine": 111
+      },
+      "group": null
+    },
+    "features-eyebrow": {
+      "type": "text",
+      "label": "Features Section Eyebrow",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "section-label",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Short uppercase-style label for the section",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"mb-3 text-sm font-semibold uppercase tracking-widest text-blue-400\">\n          Everything You Need\n        </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 125,
+        "endLine": 129
+      },
+      "group": null
+    },
+    "features-heading": {
+      "type": "text",
+      "label": "Features Section Heading",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 70
+      },
+      "agent": {
+        "intent": "section-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Outcome-focused, why these features matter to the customer",
+        "tags": [
+          "features",
+          "seo"
+        ]
+      },
+      "default": "<h2 class=\"mb-4 text-4xl font-bold tracking-tight text-white lg:text-5xl\">\n          Infrastructure that scales with you\n        </h2>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 131,
+        "endLine": 135
+      },
+      "group": null
+    },
+    "features-subheading": {
+      "type": "text",
+      "label": "Features Section Subheading",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 150
+      },
+      "agent": {
+        "intent": "section-description",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Expands on the heading, reinforces the value prop",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"mx-auto max-w-2xl text-lg text-slate-400\">\n          From day one to production at scale, CloudFlow handles the hard parts so your team stays focused on what matters.\n        </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 137,
+        "endLine": 141
+      },
+      "group": null
+    },
+    "feature-1-icon": {
+      "type": "text",
+      "label": "Feature 1 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for auto-scaling feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">⚡</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 152,
+        "endLine": 154
+      },
+      "group": null
+    },
+    "feature-1-title": {
+      "type": "text",
+      "label": "Feature 1 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">Auto-Scaling Infrastructure</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 155,
+        "endLine": 157
+      },
+      "group": null
+    },
+    "feature-1-description": {
+      "type": "text",
+      "label": "Feature 1 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              Traffic spikes won't catch you off guard. CloudFlow automatically provisions resources in under 30 seconds, then scales back down to keep your costs in check.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 158,
+        "endLine": 162
+      },
+      "group": null
+    },
+    "feature-2-icon": {
+      "type": "text",
+      "label": "Feature 2 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for global CDN/network feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">🌍</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 170,
+        "endLine": 172
+      },
+      "group": null
+    },
+    "feature-2-title": {
+      "type": "text",
+      "label": "Feature 2 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">Global Edge Network</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 173,
+        "endLine": 175
+      },
+      "group": null
+    },
+    "feature-2-description": {
+      "type": "text",
+      "label": "Feature 2 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              Serve your users from wherever they are. With 42 PoPs across 6 continents, your content is always milliseconds away — not seconds.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 176,
+        "endLine": 180
+      },
+      "group": null
+    },
+    "feature-3-icon": {
+      "type": "text",
+      "label": "Feature 3 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for security/compliance feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">🔒</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 188,
+        "endLine": 190
+      },
+      "group": null
+    },
+    "feature-3-title": {
+      "type": "text",
+      "label": "Feature 3 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">Zero-Trust Security</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 191,
+        "endLine": 193
+      },
+      "group": null
+    },
+    "feature-3-description": {
+      "type": "text",
+      "label": "Feature 3 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              Built-in DDoS protection, WAF, and automated compliance reports for SOC 2, ISO 27001, and GDPR. Security that works without slowing you down.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 194,
+        "endLine": 198
+      },
+      "group": null
+    },
+    "feature-4-icon": {
+      "type": "text",
+      "label": "Feature 4 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for observability/monitoring feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">📊</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 206,
+        "endLine": 208
+      },
+      "group": null
+    },
+    "feature-4-title": {
+      "type": "text",
+      "label": "Feature 4 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">Full-Stack Observability</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 209,
+        "endLine": 211
+      },
+      "group": null
+    },
+    "feature-4-description": {
+      "type": "text",
+      "label": "Feature 4 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              See everything from a single pane. Metrics, traces, and logs unified — with AI-powered anomaly detection that alerts you before users notice a thing.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 212,
+        "endLine": 216
+      },
+      "group": null
+    },
+    "feature-5-icon": {
+      "type": "text",
+      "label": "Feature 5 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for CI/CD deploy automation feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">🚀</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 224,
+        "endLine": 226
+      },
+      "group": null
+    },
+    "feature-5-title": {
+      "type": "text",
+      "label": "Feature 5 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">One-Click Deployments</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 227,
+        "endLine": 229
+      },
+      "group": null
+    },
+    "feature-5-description": {
+      "type": "text",
+      "label": "Feature 5 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              Push to deploy in seconds, not hours. Integrated CI/CD pipelines, zero-downtime blue/green deployments, and instant rollbacks with a single click.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 230,
+        "endLine": 234
+      },
+      "group": null
+    },
+    "feature-6-icon": {
+      "type": "text",
+      "label": "Feature 6 Icon",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 2
+      },
+      "agent": {
+        "intent": "feature-icon",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Single relevant emoji for cost management/billing feature",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<span class=\"mb-4 block text-3xl\">💡</span>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 242,
+        "endLine": 244
+      },
+      "group": null
+    },
+    "feature-6-title": {
+      "type": "text",
+      "label": "Feature 6 Title",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "feature-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Action-noun format, benefit-first, under 5 words",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<h3 class=\"mb-2 text-lg font-semibold text-white\">Intelligent Cost Control</h3>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 245,
+        "endLine": 247
+      },
+      "group": null
+    },
+    "feature-6-description": {
+      "type": "text",
+      "label": "Feature 6 Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 180
+      },
+      "agent": {
+        "intent": "feature-body",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 sentences. Lead with the problem solved, explain the solution, end with the outcome.",
+        "tags": [
+          "features"
+        ]
+      },
+      "default": "<p class=\"text-sm leading-relaxed text-slate-400\">\n              Cloud bills that actually make sense. AI-driven rightsizing recommendations and budget alerts keep your spend predictable, with average savings of 40%.\n            </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 248,
+        "endLine": 252
+      },
+      "group": null
+    },
+    "features-group": {
+      "type": "group",
+      "label": "Service Features",
+      "cms": "editable",
+      "agent": {
+        "intent": "feature-showcase",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Each feature should be benefit-oriented. Lead with what the customer gains. Icon should be relevant emoji. Title under 5 words.",
+        "tags": [
+          "features",
+          "product"
+        ]
+      },
+      "default": "<div class=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-3\">\n\n        <!-- Feature 1 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">⚡</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">Auto-Scaling Infrastructure</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              Traffic spikes won't catch you off guard. CloudFlow automatically provisions resources in under 30 seconds, then scales back down to keep your costs in check.\n            </p>\n          </div>\n        </div>\n\n        <!-- Feature 2 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">🌍</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">Global Edge Network</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              Serve your users from wherever they are. With 42 PoPs across 6 continents, your content is always milliseconds away — not seconds.\n            </p>\n          </div>\n        </div>\n\n        <!-- Feature 3 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">🔒</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">Zero-Trust Security</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              Built-in DDoS protection, WAF, and automated compliance reports for SOC 2, ISO 27001, and GDPR. Security that works without slowing you down.\n            </p>\n          </div>\n        </div>\n\n        <!-- Feature 4 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">📊</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">Full-Stack Observability</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              See everything from a single pane. Metrics, traces, and logs unified — with AI-powered anomaly detection that alerts you before users notice a thing.\n            </p>\n          </div>\n        </div>\n\n        <!-- Feature 5 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">🚀</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">One-Click Deployments</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              Push to deploy in seconds, not hours. Integrated CI/CD pipelines, zero-downtime blue/green deployments, and instant rollbacks with a single click.\n            </p>\n          </div>\n        </div>\n\n        <!-- Feature 6 -->\n        <div class=\"group relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-800/50 p-8 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800\">\n          <div class=\"absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100\"></div>\n          <div class=\"relative\">\n            <span class=\"mb-4 block text-3xl\">💡</span>\n            <h3 class=\"mb-2 text-lg font-semibold text-white\">Intelligent Cost Control</h3>\n            <p class=\"text-sm leading-relaxed text-slate-400\">\n              Cloud bills that actually make sense. AI-driven rightsizing recommendations and budget alerts keep your spend predictable, with average savings of 40%.\n            </p>\n          </div>\n        </div>\n\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 145,
+        "endLine": 257
+      },
+      "group": null
+    },
+    "about-eyebrow": {
+      "type": "text",
+      "label": "About Section Eyebrow",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "section-label",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "Short section identifier label",
+        "tags": [
+          "about"
+        ]
+      },
+      "default": "<p class=\"mb-3 text-sm font-semibold uppercase tracking-widest text-purple-400\">\n            Our Story\n          </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 275,
+        "endLine": 279
+      },
+      "group": null
+    },
+    "about-heading": {
+      "type": "text",
+      "label": "About Section Heading",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "about-headline",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Company mission statement style. Confident, not arrogant.",
+        "tags": [
+          "about"
+        ]
+      },
+      "default": "<h2 class=\"mb-6 text-4xl font-bold tracking-tight text-white lg:text-5xl\">\n            Built by engineers, for engineers\n          </h2>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 281,
+        "endLine": 285
+      },
+      "group": null
+    },
+    "about-body": {
+      "type": "richtext",
+      "label": "About Section Body",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 800,
+        "allowedTags": [
+          "p",
+          "strong",
+          "em",
+          "ul",
+          "li",
+          "a"
+        ]
+      },
+      "agent": {
+        "intent": "company-story",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "2-3 paragraphs. Company founding story, mission, values. Authentic and human. Avoid corporate speak.",
+        "tags": [
+          "about",
+          "brand"
+        ]
+      },
+      "default": "<div class=\"prose prose-invert prose-slate max-w-none\">\n            <p class=\"mb-4 text-slate-300 leading-relaxed\">\n              CloudFlow was born out of frustration. In 2019, our founding team was running infrastructure for fast-growing startups and spending 70% of their time on undifferentiated heavy lifting — patching servers, wiring up alerts, untangling billing surprises.\n            </p>\n            <p class=\"mb-4 text-slate-300 leading-relaxed\">\n              We built CloudFlow to give every engineering team access to the same infrastructure quality that only the largest tech companies could afford. <strong class=\"text-white\">Today, we manage over 18,000 workloads across 42 regions</strong> — and our customers consistently report shipping 3x faster after switching.\n            </p>\n            <p class=\"text-slate-300 leading-relaxed\">\n              We're not just a platform. We're a partner. Our Site Reliability Engineers are embedded in your on-call rotation, ready to jump in when things get real.\n            </p>\n          </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 287,
+        "endLine": 299
+      },
+      "group": null
+    },
+    "about-stats": {
+      "type": "data",
+      "label": "Company Stats",
+      "cms": "editable",
+      "constraints": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "maxItems": 4
+      },
+      "agent": {
+        "intent": "trust-statistics",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Impressive but believable metrics. Use specific numbers, not vague claims. Each stat needs a short explanatory description.",
+        "tags": [
+          "about",
+          "social-proof",
+          "trust"
+        ]
+      },
+      "default": "<div class=\"grid grid-cols-2 gap-4\">\n          {[\n            { value: '18K+', label: 'Workloads', description: 'Managed in production' },\n            { value: '42', label: 'Regions', description: 'Global infrastructure' },\n            { value: '3x', label: 'Faster Shipping', description: 'Avg. after onboarding' },\n            { value: '40%', label: 'Cost Savings', description: 'Via AI optimization' },\n          ].map((stat) => (\n            <div class=\"rounded-2xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur\">\n              <div class=\"mb-1 text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent\">{stat.value}</div>\n              <div class=\"text-sm font-semibold text-white\">{stat.label}</div>\n              <div class=\"text-xs text-slate-500 mt-0.5\">{stat.description}</div>\n            </div>\n          ))}\n        </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 302,
+        "endLine": 317
+      },
+      "group": null
+    },
+    "testimonials-eyebrow": {
+      "type": "text",
+      "label": "Testimonials Eyebrow",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 40
+      },
+      "agent": {
+        "intent": "section-label",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<p class=\"mb-3 text-sm font-semibold uppercase tracking-widest text-blue-400\">\n          Customer Stories\n        </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 332,
+        "endLine": 336
+      },
+      "group": null
+    },
+    "testimonials-heading": {
+      "type": "text",
+      "label": "Testimonials Section Heading",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 70
+      },
+      "agent": {
+        "intent": "section-headline",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Social proof-focused headline. What do customers say?",
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<h2 class=\"text-4xl font-bold tracking-tight text-white lg:text-5xl\">\n          Engineering teams love CloudFlow\n        </h2>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 338,
+        "endLine": 342
+      },
+      "group": null
+    },
+    "testimonial-1-quote": {
+      "type": "text",
+      "label": "Testimonial 1 Quote",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 300
+      },
+      "agent": {
+        "intent": "customer-quote",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Specific outcome, authentic voice. Mention a concrete result (time saved, cost reduced, incident averted).",
+        "tags": [
+          "testimonials",
+          "social-proof"
+        ]
+      },
+      "default": "<blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"We cut our P99 latency from 800ms to under 60ms in a single afternoon. The migration guide was flawless and the support team was on Slack with us every step of the way.\"\n          </blockquote>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 352,
+        "endLine": 356
+      },
+      "group": null
+    },
+    "testimonial-1-author": {
+      "type": "text",
+      "label": "Testimonial 1 Author Name",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-sm font-semibold text-white\">Alicia Kim</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 360,
+        "endLine": 362
+      },
+      "group": null
+    },
+    "testimonial-1-role": {
+      "type": "text",
+      "label": "Testimonial 1 Author Role",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Job title and company name. Use real-sounding but fictional companies.",
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-xs text-slate-500\">CTO at Prismatic Labs</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 363,
+        "endLine": 365
+      },
+      "group": null
+    },
+    "testimonial-2-quote": {
+      "type": "text",
+      "label": "Testimonial 2 Quote",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 300
+      },
+      "agent": {
+        "intent": "customer-quote",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Specific outcome, authentic voice. Different angle from testimonial 1 — focus on cost or team productivity.",
+        "tags": [
+          "testimonials",
+          "social-proof"
+        ]
+      },
+      "default": "<blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"Our AWS bill dropped 43% in the first month. CloudFlow's cost advisor found waste we didn't even know existed. It basically paid for itself on day one.\"\n          </blockquote>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 373,
+        "endLine": 377
+      },
+      "group": null
+    },
+    "testimonial-2-author": {
+      "type": "text",
+      "label": "Testimonial 2 Author Name",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-sm font-semibold text-white\">Marcus Torres</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 381,
+        "endLine": 383
+      },
+      "group": null
+    },
+    "testimonial-2-role": {
+      "type": "text",
+      "label": "Testimonial 2 Author Role",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-xs text-slate-500\">VP Engineering at Orbital Finance</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 384,
+        "endLine": 386
+      },
+      "group": null
+    },
+    "testimonial-3-quote": {
+      "type": "text",
+      "label": "Testimonial 3 Quote",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 300
+      },
+      "agent": {
+        "intent": "customer-quote",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Specific outcome, authentic voice. Focus on reliability/uptime or compliance angle.",
+        "tags": [
+          "testimonials",
+          "social-proof"
+        ]
+      },
+      "default": "<blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"We handle healthcare data, so compliance is non-negotiable. CloudFlow had us HIPAA-ready in two weeks, with audit trails we can actually read. Game changer.\"\n          </blockquote>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 394,
+        "endLine": 398
+      },
+      "group": null
+    },
+    "testimonial-3-author": {
+      "type": "text",
+      "label": "Testimonial 3 Author Name",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-sm font-semibold text-white\">Sarah Nguyen</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 402,
+        "endLine": 404
+      },
+      "group": null
+    },
+    "testimonial-3-role": {
+      "type": "text",
+      "label": "Testimonial 3 Author Role",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-xs text-slate-500\">Head of Platform at Meridian Health</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 405,
+        "endLine": 407
+      },
+      "group": null
+    },
+    "testimonial-4-quote": {
+      "type": "text",
+      "label": "Testimonial 4 Quote",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 300
+      },
+      "agent": {
+        "intent": "customer-quote",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Specific outcome, authentic voice. Focus on developer experience or team velocity angle.",
+        "tags": [
+          "testimonials",
+          "social-proof"
+        ]
+      },
+      "default": "<blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"My team went from spending 3 hours a week on infra maintenance to zero. Now they write code. That's the only metric that matters to me.\"\n          </blockquote>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 415,
+        "endLine": 419
+      },
+      "group": null
+    },
+    "testimonial-4-author": {
+      "type": "text",
+      "label": "Testimonial 4 Author Name",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-sm font-semibold text-white\">Daniel Johansson</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 423,
+        "endLine": 425
+      },
+      "group": null
+    },
+    "testimonial-4-role": {
+      "type": "text",
+      "label": "Testimonial 4 Author Role",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "attribution",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "tags": [
+          "testimonials"
+        ]
+      },
+      "default": "<div class=\"text-xs text-slate-500\">Engineering Manager at Flux Commerce</div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 426,
+        "endLine": 428
+      },
+      "group": null
+    },
+    "testimonials-group": {
+      "type": "group",
+      "label": "Customer Testimonials",
+      "cms": "editable",
+      "agent": {
+        "intent": "social-proof",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Specific, believable quotes. Mention measurable outcomes where possible. Vary the roles and company sizes.",
+        "tags": [
+          "testimonials",
+          "social-proof",
+          "trust"
+        ]
+      },
+      "default": "<div class=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n\n        <!-- Testimonial 1 -->\n        <div class=\"flex flex-col rounded-2xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur\">\n          <div class=\"mb-4 flex text-yellow-400 text-sm gap-0.5\">★★★★★</div>\n          <blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"We cut our P99 latency from 800ms to under 60ms in a single afternoon. The migration guide was flawless and the support team was on Slack with us every step of the way.\"\n          </blockquote>\n          <footer class=\"mt-6 flex items-center gap-3 border-t border-slate-700 pt-4\">\n            <div class=\"flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xs font-bold text-white\">AK</div>\n            <div>\n              <div class=\"text-sm font-semibold text-white\">Alicia Kim</div>\n              <div class=\"text-xs text-slate-500\">CTO at Prismatic Labs</div>\n            </div>\n          </footer>\n        </div>\n\n        <!-- Testimonial 2 -->\n        <div class=\"flex flex-col rounded-2xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur\">\n          <div class=\"mb-4 flex text-yellow-400 text-sm gap-0.5\">★★★★★</div>\n          <blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"Our AWS bill dropped 43% in the first month. CloudFlow's cost advisor found waste we didn't even know existed. It basically paid for itself on day one.\"\n          </blockquote>\n          <footer class=\"mt-6 flex items-center gap-3 border-t border-slate-700 pt-4\">\n            <div class=\"flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-blue-600 text-xs font-bold text-white\">MT</div>\n            <div>\n              <div class=\"text-sm font-semibold text-white\">Marcus Torres</div>\n              <div class=\"text-xs text-slate-500\">VP Engineering at Orbital Finance</div>\n            </div>\n          </footer>\n        </div>\n\n        <!-- Testimonial 3 -->\n        <div class=\"flex flex-col rounded-2xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur lg:translate-y-4\">\n          <div class=\"mb-4 flex text-yellow-400 text-sm gap-0.5\">★★★★★</div>\n          <blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"We handle healthcare data, so compliance is non-negotiable. CloudFlow had us HIPAA-ready in two weeks, with audit trails we can actually read. Game changer.\"\n          </blockquote>\n          <footer class=\"mt-6 flex items-center gap-3 border-t border-slate-700 pt-4\">\n            <div class=\"flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xs font-bold text-white\">SN</div>\n            <div>\n              <div class=\"text-sm font-semibold text-white\">Sarah Nguyen</div>\n              <div class=\"text-xs text-slate-500\">Head of Platform at Meridian Health</div>\n            </div>\n          </footer>\n        </div>\n\n        <!-- Testimonial 4 -->\n        <div class=\"flex flex-col rounded-2xl border border-slate-700/50 bg-slate-800/50 p-6 backdrop-blur\">\n          <div class=\"mb-4 flex text-yellow-400 text-sm gap-0.5\">★★★★★</div>\n          <blockquote class=\"flex-1 text-sm leading-relaxed text-slate-300 italic\">\n            \"My team went from spending 3 hours a week on infra maintenance to zero. Now they write code. That's the only metric that matters to me.\"\n          </blockquote>\n          <footer class=\"mt-6 flex items-center gap-3 border-t border-slate-700 pt-4\">\n            <div class=\"flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-blue-600 text-xs font-bold text-white\">DJ</div>\n            <div>\n              <div class=\"text-sm font-semibold text-white\">Daniel Johansson</div>\n              <div class=\"text-xs text-slate-500\">Engineering Manager at Flux Commerce</div>\n            </div>\n          </footer>\n        </div>\n\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 346,
+        "endLine": 434
+      },
+      "group": null
+    },
+    "cta-badge": {
+      "type": "text",
+      "label": "CTA Section Badge",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 50
+      },
+      "agent": {
+        "intent": "urgency-signal",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Offer or urgency without fake scarcity. Can be trial terms or a guarantee.",
+        "tags": [
+          "cta",
+          "conversion"
+        ]
+      },
+      "default": "<div class=\"mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-sm font-medium text-purple-300\">\n        <span class=\"h-1.5 w-1.5 rounded-full bg-purple-400\"></span>\n        14-day free trial · No credit card required\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 450,
+        "endLine": 455
+      },
+      "group": null
+    },
+    "cta-heading": {
+      "type": "text",
+      "label": "CTA Section Heading",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 80
+      },
+      "agent": {
+        "intent": "call-to-action",
+        "priority": "critical",
+        "safeToRegenerate": true,
+        "contentGuideline": "Closing argument. Make the reader feel it would be a mistake not to try. Direct and confident.",
+        "affects": [
+          "hero-cta-primary"
+        ],
+        "tags": [
+          "cta",
+          "conversion",
+          "above-fold"
+        ]
+      },
+      "default": "<h2 class=\"mb-5 text-4xl font-extrabold tracking-tight text-white lg:text-6xl\">\n        Ready to stop managing infrastructure?\n      </h2>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 457,
+        "endLine": 461
+      },
+      "group": null
+    },
+    "cta-subtext": {
+      "type": "text",
+      "label": "CTA Section Subtext",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 200
+      },
+      "agent": {
+        "intent": "reassurance",
+        "priority": "high",
+        "safeToRegenerate": true,
+        "contentGuideline": "Address the last objection. Reduce perceived risk. Promise of onboarding support.",
+        "tags": [
+          "cta",
+          "conversion"
+        ]
+      },
+      "default": "<p class=\"mx-auto mb-10 max-w-xl text-xl text-slate-400 leading-relaxed\">\n        Set up in under 20 minutes. Our onboarding team migrates your existing workloads at no extra charge.\n      </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 463,
+        "endLine": 467
+      },
+      "group": null
+    },
+    "cta-button-primary": {
+      "type": "text",
+      "label": "CTA Primary Button Text",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 30
+      },
+      "agent": {
+        "intent": "primary-call-to-action",
+        "priority": "critical",
+        "safeToRegenerate": true,
+        "contentGuideline": "Strong action verb. Reinforce the no-risk offer. Match hero CTA or slightly more specific.",
+        "tags": [
+          "cta",
+          "conversion"
+        ]
+      },
+      "default": "<a href=\"mailto:hello@cloudflow.io\" class=\"inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 px-10 py-4 text-base font-semibold text-white shadow-2xl shadow-blue-500/30 transition-all hover:opacity-90 hover:shadow-blue-500/50 hover:-translate-y-0.5\">\n          Start Free Trial — No Card Needed\n          <svg class=\"h-4 w-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 7l5 5m0 0l-5 5m5-5H6\"/></svg>\n        </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 471,
+        "endLine": 476
+      },
+      "group": null
+    },
+    "cta-button-secondary": {
+      "type": "text",
+      "label": "CTA Secondary Button Text",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 30
+      },
+      "agent": {
+        "intent": "secondary-call-to-action",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Lower commitment option. Talk to sales or schedule demo.",
+        "tags": [
+          "cta"
+        ]
+      },
+      "default": "<a href=\"mailto:sales@cloudflow.io\" class=\"inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/50 px-10 py-4 text-base font-semibold text-slate-300 backdrop-blur transition-all hover:border-slate-600 hover:bg-slate-800 hover:text-white\">\n          Talk to an Expert\n        </a>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 478,
+        "endLine": 482
+      },
+      "group": null
+    },
+    "cta-trust-badges": {
+      "type": "data",
+      "label": "CTA Trust Badges",
+      "cms": "editable",
+      "constraints": {
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "maxItems": 4
+      },
+      "agent": {
+        "intent": "trust-signals",
+        "priority": "medium",
+        "safeToRegenerate": true,
+        "contentGuideline": "Address common objections. Security, compliance, support. Keep text short.",
+        "tags": [
+          "cta",
+          "trust"
+        ]
+      },
+      "default": "<div class=\"mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500\">\n        {[\n          { icon: '🔒', text: 'SOC 2 Type II Certified' },\n          { icon: '🛡️', text: 'GDPR Compliant' },\n          { icon: '💬', text: '24/7 Human Support' },\n          { icon: '↩️', text: 'Cancel Anytime' },\n        ].map((badge) => (\n          <span class=\"flex items-center gap-1.5\">\n            <span>{badge.icon}</span>\n            <span>{badge.text}</span>\n          </span>\n        ))}\n      </div>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 486,
+        "endLine": 500
+      },
+      "group": null
+    },
+    "footer-description": {
+      "type": "text",
+      "label": "Footer Description",
+      "cms": "editable",
+      "constraints": {
+        "maxLength": 120
+      },
+      "agent": {
+        "intent": "brand-summary",
+        "priority": "low",
+        "safeToRegenerate": true,
+        "contentGuideline": "One-line brand summary. What CloudFlow is, in plain English.",
+        "tags": [
+          "footer",
+          "brand"
+        ]
+      },
+      "default": "<p class=\"text-center text-sm text-slate-500\">\n          Managed cloud infrastructure for engineering teams that ship fast.\n        </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 518,
+        "endLine": 522
+      },
+      "group": null
+    },
+    "footer-copyright": {
+      "type": "text",
+      "label": "Footer Copyright",
+      "cms": "human-only",
+      "agent": {
+        "intent": "legal",
+        "priority": "low",
+        "safeToRegenerate": false,
+        "tags": [
+          "footer",
+          "legal"
+        ]
+      },
+      "default": "<p class=\"text-sm text-slate-600\">\n          &copy; 2025 CloudFlow, Inc. All rights reserved.\n        </p>",
+      "source": {
+        "file": "src/pages/index.astro",
+        "startLine": 524,
+        "endLine": 528
+      },
+      "group": null
+    }
+  },
+  "groups": {
+    "features-group": {
+      "label": "Service Features",
+      "members": [],
+      "repeatable": true,
+      "maxInstances": 6
+    },
+    "testimonials-group": {
+      "label": "Customer Testimonials",
+      "members": [],
+      "repeatable": true,
+      "maxInstances": 4
+    }
+  }
+}
